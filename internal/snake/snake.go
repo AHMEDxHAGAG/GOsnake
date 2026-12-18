@@ -19,25 +19,24 @@ const ( // inspired by WASD
 type Body []board.Position
 
 type Snake struct {
-	Body
 	Direction
+	Body
 }
 
-func NewSnake(pos board.Position) Snake {
-	return Snake{
+func New(board board.Board) *Snake {
+	return &Snake{
 		Body: Body{
-			pos,
+			board.GetCenterPos(),
 		},
 		Direction: Up,
 	}
 }
 
-func (s Snake) ChangeSnakePos(newDir Direction) Snake {
+func (s *Snake) ChangePos(newDir Direction) {
 	s.Direction = newDir
-	return s
 }
 
-func (s Snake) UpdateSnakeBody(apple bool) Snake {
+func (s *Snake) UpdateBody(apple bool) {
 	newPos := s.Body[0]
 	switch s.Direction {
 	case Up:
@@ -53,5 +52,4 @@ func (s Snake) UpdateSnakeBody(apple bool) Snake {
 	if !apple {
 		s.Body = s.Body[:len(s.Body)-2]
 	}
-	return s
 }

@@ -22,18 +22,16 @@ what i need:
 */
 
 type model struct {
-	snake.Snake
-	apple.Apple
+	*snake.Snake
+	*apple.Apple
+	board.Board
 }
 
-func newModel() model {
+func newModel(board board.Board) model {
 	return model{
-		Snake: snake.NewSnake(
-			board.Position{
-				X: 0,
-				Y: 0,
-			}),
-		Apple: 0,
+		Board: board,
+		Snake: snake.New(board),
+		Apple: apple.New(board),
 	}
 }
 
@@ -53,12 +51,12 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (m model) View() tea.View {
-	game := fmt.Sprintf("Snake Game            %d\n", m.apples)
+	game := "Snake Game"
 	return tea.NewView(game)
 }
 
 func main() {
-	program := tea.NewProgram(newModel())
+	program := tea.NewProgram(newModel(board.New()))
 	if _, err := program.Run(); err != nil {
 		fmt.Printf("\nProblem Happened: %s", err)
 		os.Exit(1)
