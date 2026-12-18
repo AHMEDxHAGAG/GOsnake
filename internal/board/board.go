@@ -3,6 +3,8 @@ package board
 
 import (
 	"math/rand"
+
+	tea "charm.land/bubbletea/v2"
 )
 
 type Position struct {
@@ -11,24 +13,32 @@ type Position struct {
 }
 
 type Board struct {
-	width  int
-	height int
+	Width  int
+	Height int
 }
 
 // TODO : need to find a way how to get the dimensions of the board (terminal)
-func New() Board {
-	return Board{}
-}
-
-func (b Board) GetCenterPos() Position {
-	return Position{
-		b.width / 2, b.height / 2,
+func New() *Board {
+	return &Board{
+		Width:  1,
+		Height: 1,
 	}
 }
 
-func (b Board) GetRandomPos() Position {
+func (b *Board) GetCenterPos() Position {
 	return Position{
-		rand.Intn(b.width),
-		rand.Intn(b.height),
+		b.Width / 2, b.Height / 2,
 	}
+}
+
+func (b *Board) GetRandomPos() Position {
+	return Position{
+		rand.Intn(b.Width),
+		rand.Intn(b.Height),
+	}
+}
+
+func (b *Board) SetBoardDimensions(dimensions tea.WindowSizeMsg) {
+	b.Height = dimensions.Height
+	b.Width = dimensions.Width
 }

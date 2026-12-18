@@ -10,13 +10,13 @@ type Apple struct {
 	Pos   board.Position
 }
 
-func New(board board.Board) *Apple {
+func New(board *board.Board) *Apple {
 	return &Apple{
 		0,
 		board.GetRandomPos(),
 	}
 }
 
-func (apple *Apple) NextApple(board board.Board) {
+func (apple *Apple) NextApple(board *board.Board) {
 	apple.Pos = board.GetRandomPos()
 }

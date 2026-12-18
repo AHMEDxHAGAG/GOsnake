@@ -24,10 +24,10 @@ what i need:
 type model struct {
 	*snake.Snake
 	*apple.Apple
-	board.Board
+	*board.Board
 }
 
-func newModel(board board.Board) model {
+func newModel(board *board.Board) model {
 	return model{
 		Board: board,
 		Snake: snake.New(board),
@@ -41,18 +41,32 @@ func (m model) Init() tea.Cmd {
 
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
+	case tea.WindowSizeMsg:
+		m.Board.SetBoardDimensions(msg)
 	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "q", "ctrl+c":
 			return m, tea.Quit
+		case "w":
+			m.Snake.ChangePos(snake.Up)
+		case "a":
+			m.Snake.ChangePos(snake.Left)
+		case "s":
+			m.Snake.ChangePos(snake.Down)
+		case "d":
+			m.Snake.ChangePos(snake.Right)
 		}
 	}
 	return m, nil
 }
 
 func (m model) View() tea.View {
-	game := "Snake Game"
-	return tea.NewView(game)
+	game := "Snake Game\n"
+	game += "press q or ctrl+c to quit"
+	v := tea.NewView(game)
+	v.AltScreen = true
+	v.WindowTitle = "GOsnake"
+	return v
 }
 
 func main() {
