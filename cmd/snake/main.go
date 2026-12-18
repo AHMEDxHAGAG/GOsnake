@@ -5,6 +5,8 @@ import (
 	"os"
 
 	tea "charm.land/bubbletea/v2"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/apple"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/board"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/snake"
 )
 
@@ -20,17 +22,18 @@ what i need:
 */
 
 type model struct {
-	snake  snake.Snake
-	apples int
+	snake.Snake
+	apple.Apple
 }
 
 func newModel() model {
 	return model{
-		snake: snake.NewSnake(
-			snake.Position{
+		Snake: snake.NewSnake(
+			board.Position{
 				X: 0,
 				Y: 0,
 			}),
+		Apple: 0,
 	}
 }
 

@@ -3,6 +3,8 @@ package snake
 
 import (
 	"slices"
+
+	"github.com/AHMEDxHAGAG/GOsnake/internal/board"
 )
 
 type Direction int
@@ -14,19 +16,14 @@ const ( // inspired by WASD
 	Right
 )
 
-type Position struct {
-	X int
-	Y int
-}
-
-type Body []Position
+type Body []board.Position
 
 type Snake struct {
 	Body
 	Direction
 }
 
-func NewSnake(pos Position) Snake {
+func NewSnake(pos board.Position) Snake {
 	return Snake{
 		Body: Body{
 			pos,
