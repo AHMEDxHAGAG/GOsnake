@@ -50,6 +50,6 @@ func (s *Snake) UpdateBody(apple bool) {
 	}
 	s.Body = slices.Insert(s.Body, 0, newPos)
 	if !apple {
-		s.Body = s.Body[:len(s.Body)-2]
+		s.Body = s.Body[:len(s.Body)-1]
 	}
 }
