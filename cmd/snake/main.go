@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 
 	tea "charm.land/bubbletea/v2"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/apple"
@@ -42,19 +43,19 @@ func (m model) Init() tea.Cmd {
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
-		m.Board.SetBoardDimensions(msg)
+		m.SetBoardDimensions(msg)
 	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "q", "ctrl+c":
 			return m, tea.Quit
 		case "w":
-			m.Snake.ChangePos(snake.Up)
+			m.ChangePos(snake.Up)
 		case "a":
-			m.Snake.ChangePos(snake.Left)
+			m.ChangePos(snake.Left)
 		case "s":
-			m.Snake.ChangePos(snake.Down)
+			m.ChangePos(snake.Down)
 		case "d":
-			m.Snake.ChangePos(snake.Right)
+			m.ChangePos(snake.Right)
 		}
 	}
 	return m, nil
@@ -62,6 +63,20 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (m model) View() tea.View {
 	game := "Snake Game\n"
+	var board strings.Builder
+	for i := 0; i < m.Height; i++ {
+		var line strings.Builder
+		for j := 0; j < m.Width; j++ {
+			if i == 0 || j == 0 || i == (m.Height-2) || j == (m.Width-2) {
+				line.WriteString("*")
+			}
+
+			line.WriteString(" ")
+		}
+		board.WriteString(line.String())
+		board.WriteString("\n")
+	}
+	game += board.String() + "\n"
 	game += "press q or ctrl+c to quit"
 	v := tea.NewView(game)
 	v.AltScreen = true

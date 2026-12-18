@@ -20,8 +20,8 @@ type Board struct {
 // TODO : need to find a way how to get the dimensions of the board (terminal)
 func New() *Board {
 	return &Board{
-		Width:  1,
-		Height: 1,
+		Width:  20,
+		Height: 20,
 	}
 }
 
