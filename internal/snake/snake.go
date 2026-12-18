@@ -1,6 +1,10 @@
 // Package snake
 package snake
 
+import (
+	"slices"
+)
+
 type Direction int
 
 const ( // inspired by WASD
@@ -22,28 +26,35 @@ type Snake struct {
 	Direction
 }
 
-func NewSnake() Snake {
+func NewSnake(pos Position) Snake {
 	return Snake{
 		Body: Body{
-			Position{
-				0, // placeholder
-				0, // placeholder
-			},
+			pos,
 		},
 		Direction: Up,
 	}
 }
 
 func (s Snake) ChangeSnakePos(newDir Direction) Snake {
-	// s[0].MoveDir = newDir
-	return s.UpdateSnakeBody()
+	s.Direction = newDir
+	return s
 }
 
-func (s Snake) UpdateSnakeBody() Snake {
-	// for i := range s {
-	// 	if i == 0 {
-	// 		continue
-	// 	}
-	// }
+func (s Snake) UpdateSnakeBody(apple bool) Snake {
+	newPos := s.Body[0]
+	switch s.Direction {
+	case Up:
+		newPos.Y++
+	case Down:
+		newPos.Y--
+	case Right:
+		newPos.X++
+	case Left:
+		newPos.X--
+	}
+	s.Body = slices.Insert(s.Body, 0, newPos)
+	if !apple {
+		s.Body = s.Body[:len(s.Body)-2]
+	}
 	return s
 }

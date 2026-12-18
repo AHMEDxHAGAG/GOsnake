@@ -20,11 +20,18 @@ what i need:
 */
 
 type model struct {
-	snake snake.Snake
+	snake  snake.Snake
+	apples int
 }
 
 func newModel() model {
-	return model{}
+	return model{
+		snake: snake.NewSnake(
+			snake.Position{
+				X: 0,
+				Y: 0,
+			}),
+	}
 }
 
 func (m model) Init() tea.Cmd {
@@ -43,7 +50,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (m model) View() tea.View {
-	return tea.NewView("")
+	game := fmt.Sprintf("Snake Game            %d\n", m.apples)
+	return tea.NewView(game)
 }
 
 func main() {
