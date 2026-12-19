@@ -4,7 +4,9 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"time"
 
+	"charm.land/bubbles/v2/timer"
 	tea "charm.land/bubbletea/v2"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/apple"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/board"
@@ -15,24 +17,28 @@ type model struct {
 	*snake.Snake
 	*apple.Apple
 	*board.Board
+	timer timer.Model
 }
 
-func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple) model {
+func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, timer timer.Model) model {
 	return model{
 		Board: board,
 		Snake: snake,
 		Apple: apple,
+		timer: timer,
 	}
 }
 
 func (m model) Init() tea.Cmd {
-	return nil
+	return m.timer.Init()
 }
 
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
 		m.SetBoardDimensions(msg)
+	case timer.TimeoutMsg:
+		return m, tea.Quit
 	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "q", "ctrl+c":
@@ -46,6 +52,11 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		case "d":
 			m.ChangePos(snake.Right)
 		}
+	case timer.TickMsg:
+		m.UpdateBody(m.Board, m.Apple)
+		var cmd tea.Cmd
+		m.timer, cmd = m.timer.Update(msg)
+		return m, cmd
 	}
 	return m, nil
 }
@@ -94,7 +105,8 @@ func main() {
 	Board := board.New()
 	Snake := snake.New(Board)
 	Apple := apple.New(Board)
-	program := tea.NewProgram(newModel(Board, Snake, Apple))
+	Timer := timer.New(time.Hour*100, timer.WithInterval(time.Millisecond*100))
+	program := tea.NewProgram(newModel(Board, Snake, Apple, Timer))
 	if _, err := program.Run(); err != nil {
 		fmt.Printf("\nProblem Happened: %s", err)
 		os.Exit(1)

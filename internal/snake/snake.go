@@ -41,9 +41,9 @@ func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple) {
 	newPos := s.Body[0]
 	switch s.Direction {
 	case Up:
-		newPos.Y++
-	case Down:
 		newPos.Y--
+	case Down:
+		newPos.Y++
 	case Right:
 		newPos.X++
 	case Left:
