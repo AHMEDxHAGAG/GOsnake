@@ -2,6 +2,8 @@
 package apple
 
 import (
+	"slices"
+
 	"github.com/AHMEDxHAGAG/GOsnake/internal/board"
 )
 
@@ -17,9 +19,14 @@ func New(board *board.Board) *Apple {
 	}
 }
 
-func (apple *Apple) NextApple(board *board.Board, snakePos board.Position) {
+func (apple *Apple) NextApple(board *board.Board, snakeBody []board.Position) {
 	pos := board.GetRandomPos()
-	for ; pos == snakePos; pos = board.GetRandomPos() {
+	for {
+		pos = board.GetRandomPos()
+		good := !slices.Contains(snakeBody, pos)
+		if good {
+			apple.Pos = pos
+			return
+		}
 	}
-	apple.Pos = pos
 }

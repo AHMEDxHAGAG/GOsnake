@@ -52,7 +52,7 @@ func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple) {
 	s.Body = slices.Insert(s.Body, 0, newPos)
 	if apple.Pos == s.Body[0] {
 		apple.Count++
-		apple.NextApple(board, s.Body[0])
+		apple.NextApple(board, s.Body)
 	} else {
 		s.Body = s.Body[:len(s.Body)-1]
 	}
