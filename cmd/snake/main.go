@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"charm.land/bubbles/v2/stopwatch"
-	"charm.land/bubbles/v2/timer"
 	tea "charm.land/bubbletea/v2"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/apple"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/board"
@@ -38,8 +37,6 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
 		m.SetBoardDimensions(msg)
-	case timer.TimeoutMsg:
-		return m, tea.Quit
 	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "q", "ctrl+c":
@@ -53,7 +50,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		case "d":
 			m.ChangePos(snake.Right)
 		}
-	case timer.TickMsg:
+	case stopwatch.TickMsg:
 		curr := board.Position{
 			X: m.Body[0].X, Y: m.Body[0].Y,
 		}
@@ -64,6 +61,10 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, tea.Quit
 		}
 		m.UpdateBody(m.Board, m.Apple)
+		var cmd tea.Cmd
+		m.stopwatch, cmd = m.stopwatch.Update(msg)
+		return m, cmd
+	case stopwatch.StartStopMsg:
 		var cmd tea.Cmd
 		m.stopwatch, cmd = m.stopwatch.Update(msg)
 		return m, cmd
