@@ -113,7 +113,7 @@ func main() {
 	Board := board.New()
 	Snake := snake.New(Board)
 	Apple := apple.New(Board)
-	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * 100))
+	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * 200))
 	program := tea.NewProgram(newModel(Board, Snake, Apple, Stopwatch))
 	if _, err := program.Run(); err != nil {
 		fmt.Printf("\nProblem Happened: %s", err)

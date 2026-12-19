@@ -31,7 +31,12 @@ func (b *Board) GetCenterPos() Position {
 }
 
 func (b *Board) GetRandomPos() Position {
-	x := rand.Intn(b.Width-1) + 1
+	x := 0
+	if b.Width%2 == 0 {
+		x = ((rand.Intn(b.Width-1) + 1) / 2)
+	} else {
+		x = ((rand.Intn(b.Width-1) + 1) / 2) + 1
+	}
 	y := rand.Intn(b.Height-1) + 1
 	pos := Position{x, y}
 	return pos
