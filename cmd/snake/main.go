@@ -62,15 +62,23 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (m model) View() tea.View {
-	game := "Snake Game\n"
+	game := ""
+	score := fmt.Sprintf("Score: %d", m.Count)
+	var title strings.Builder
+	title.WriteString("GOsnake")
+	for j := title.Len(); j < (m.Width - len(score)); j++ {
+		title.WriteString(" ")
+	}
+	title.WriteString(score)
+	game += title.String() + "\n"
 	var board strings.Builder
 	for i := 0; i < m.Height; i++ {
 		var line strings.Builder
 		for j := 0; j < m.Width; j++ {
-			if i == 0 || j == 0 || i == (m.Height-2) || j == (m.Width-2) {
-				line.WriteString("*")
+			if i == 0 || j == 0 || i == (m.Height-2) || j == (m.Width-1) {
+				line.WriteString("=")
+				continue
 			}
-
 			line.WriteString(" ")
 		}
 		board.WriteString(line.String())
