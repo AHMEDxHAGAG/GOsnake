@@ -19,8 +19,8 @@ type Board struct {
 
 func New() *Board {
 	return &Board{
-		Width:  3,
-		Height: 3,
+		Width:  20,
+		Height: 20,
 	}
 }
 
@@ -33,11 +33,11 @@ func (b *Board) GetCenterPos() Position {
 func (b *Board) GetRandomPos() Position {
 	x := 0
 	if b.Width%2 == 0 {
-		x = ((rand.Intn(b.Width-1) + 1) / 2)
+		x = (rand.Intn(b.Width/2-2) + 1)
 	} else {
-		x = ((rand.Intn(b.Width-1) + 1) / 2) + 1
+		x = (rand.Intn(b.Width/2-1) + 1)
 	}
-	y := rand.Intn(b.Height-1) + 1
+	y := rand.Intn(b.Height-3) + 1
 	pos := Position{x, y}
 	return pos
 }
