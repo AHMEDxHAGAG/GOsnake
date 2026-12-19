@@ -49,6 +49,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.ChangePos(snake.Down)
 		case "d":
 			m.ChangePos(snake.Right)
+		case "space", "p":
+			return m, m.stopwatch.Toggle()
 		}
 	case stopwatch.TickMsg:
 		curr := board.Position{
@@ -69,12 +71,20 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (m model) View() tea.View {
 	game := ""
+	gameName := "GOsnake"
+	commands := "wasd for controls, q/ctrl+c for quit, p/space for pause"
 	score := fmt.Sprintf("Score: %d", m.Count)
+	total := m.Width - (len(gameName) + len(commands) + len(score))
 	var title strings.Builder
-	title.WriteString("GOsnake")
-	for j := title.Len(); j < (m.Width - len(score)); j++ {
+	title.WriteString(gameName)
+	for j := 0; j < total/2; j++ {
 		title.WriteString(" ")
 	}
+	title.WriteString(commands)
+	for j := 0; j < total/2; j++ {
+		title.WriteString(" ")
+	}
+
 	title.WriteString(score)
 	game += title.String() + "\n"
 	var boardGame strings.Builder
