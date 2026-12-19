@@ -11,28 +11,17 @@ import (
 	"github.com/AHMEDxHAGAG/GOsnake/internal/snake"
 )
 
-/*
-what i need:
-- snake -> it could be a slice of custom struct of type of their movement and their x and y pos
-- apple -> x, y  pos, and the snake get bigger when its 0 ind pos is the same pos of the apple
-- boundries -> hard-coded and hard-rendered and defaults and when its touched the game ends
-- the board -> i will make it have fixed length and width for now, idk how it will be dynamic
-
-	i think that i will need time.tick
-		for the actual movemnt and key pressed for changing the direction of movement
-*/
-
 type model struct {
 	*snake.Snake
 	*apple.Apple
 	*board.Board
 }
 
-func newModel(board *board.Board) model {
+func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple) model {
 	return model{
 		Board: board,
-		Snake: snake.New(board),
-		Apple: apple.New(board),
+		Snake: snake,
+		Apple: apple,
 	}
 }
 
@@ -71,20 +60,25 @@ func (m model) View() tea.View {
 	}
 	title.WriteString(score)
 	game += title.String() + "\n"
-	var board strings.Builder
-	for i := 0; i < m.Height; i++ {
+	var boardGame strings.Builder
+	for y := 0; y < m.Height; y++ {
 		var line strings.Builder
-		for j := 0; j < m.Width; j++ {
-			if i == 0 || j == 0 || i == (m.Height-2) || j == (m.Width-1) {
+		for x := 0; x < m.Width; x++ {
+			curr := board.Position{X: x, Y: y}
+			if y == 0 || x == 0 || y == (m.Height-2) || x == (m.Width-1) {
 				line.WriteString("=")
-				continue
+			} else if m.Apple.Pos == curr {
+				line.WriteString("0")
+			} else if m.Snake.CheckPosBody(curr) {
+				line.WriteString("■")
+			} else {
+				line.WriteString(" ")
 			}
-			line.WriteString(" ")
 		}
-		board.WriteString(line.String())
-		board.WriteString("\n")
+		boardGame.WriteString(line.String())
+		boardGame.WriteString("\n")
 	}
-	game += board.String() + "\n"
+	game += boardGame.String() + "\n"
 	game += "press q or ctrl+c to quit"
 	v := tea.NewView(game)
 	v.AltScreen = true
@@ -93,7 +87,10 @@ func (m model) View() tea.View {
 }
 
 func main() {
-	program := tea.NewProgram(newModel(board.New()))
+	Board := board.New()
+	Snake := snake.New(Board)
+	Apple := apple.New(Board)
+	program := tea.NewProgram(newModel(Board, Snake, Apple))
 	if _, err := program.Run(); err != nil {
 		fmt.Printf("\nProblem Happened: %s", err)
 		os.Exit(1)

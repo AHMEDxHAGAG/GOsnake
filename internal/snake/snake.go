@@ -29,7 +29,7 @@ func New(board *board.Board) *Snake {
 		Body: Body{
 			board.GetCenterPos(),
 		},
-		Direction: Up,
+		Direction: Right,
 	}
 }
 
@@ -37,7 +37,7 @@ func (s *Snake) ChangePos(newDir Direction) {
 	s.Direction = newDir
 }
 
-func (s *Snake) UpdateBody(apple *apple.Apple) {
+func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple) {
 	newPos := s.Body[0]
 	switch s.Direction {
 	case Up:
@@ -50,9 +50,14 @@ func (s *Snake) UpdateBody(apple *apple.Apple) {
 		newPos.X--
 	}
 	s.Body = slices.Insert(s.Body, 0, newPos)
-	if (apple.Pos.X == s.Body[0].X) && (apple.Pos.Y == s.Body[0].Y) {
+	if apple.Pos == s.Body[0] {
 		apple.Count++
+		apple.NextApple(board, s.Body[0])
 	} else {
 		s.Body = s.Body[:len(s.Body)-1]
 	}
+}
+
+func (s *Snake) CheckPosBody(pos board.Position) bool {
+	return slices.Contains(s.Body, pos)
 }

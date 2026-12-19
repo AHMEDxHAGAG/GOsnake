@@ -20,8 +20,8 @@ type Board struct {
 // TODO : need to find a way how to get the dimensions of the board (terminal)
 func New() *Board {
 	return &Board{
-		Width:  20,
-		Height: 20,
+		Width:  3,
+		Height: 3,
 	}
 }
 
@@ -32,10 +32,10 @@ func (b *Board) GetCenterPos() Position {
 }
 
 func (b *Board) GetRandomPos() Position {
-	return Position{
-		rand.Intn(b.Width),
-		rand.Intn(b.Height),
-	}
+	x := rand.Intn(b.Width-1) + 1
+	y := rand.Intn(b.Height-1) + 1
+	pos := Position{x, y}
+	return pos
 }
 
 func (b *Board) SetBoardDimensions(dimensions tea.WindowSizeMsg) {

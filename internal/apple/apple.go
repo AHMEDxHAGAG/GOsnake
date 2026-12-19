@@ -17,6 +17,9 @@ func New(board *board.Board) *Apple {
 	}
 }
 
-func (apple *Apple) NextApple(board *board.Board) {
-	apple.Pos = board.GetRandomPos()
+func (apple *Apple) NextApple(board *board.Board, snakePos board.Position) {
+	pos := board.GetRandomPos()
+	for ; pos == snakePos; pos = board.GetRandomPos() {
+	}
+	apple.Pos = pos
 }
