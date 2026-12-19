@@ -6,6 +6,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/bubbles/v2/stopwatch"
 	"charm.land/bubbles/v2/timer"
 	tea "charm.land/bubbletea/v2"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/apple"
@@ -17,20 +18,20 @@ type model struct {
 	*snake.Snake
 	*apple.Apple
 	*board.Board
-	timer timer.Model
+	stopwatch stopwatch.Model
 }
 
-func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, timer timer.Model) model {
+func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, stopwatch stopwatch.Model) model {
 	return model{
-		Board: board,
-		Snake: snake,
-		Apple: apple,
-		timer: timer,
+		Board:     board,
+		Snake:     snake,
+		Apple:     apple,
+		stopwatch: stopwatch,
 	}
 }
 
 func (m model) Init() tea.Cmd {
-	return m.timer.Init()
+	return m.stopwatch.Init()
 }
 
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
@@ -64,7 +65,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		m.UpdateBody(m.Board, m.Apple)
 		var cmd tea.Cmd
-		m.timer, cmd = m.timer.Update(msg)
+		m.stopwatch, cmd = m.stopwatch.Update(msg)
 		return m, cmd
 	}
 	return m, nil
@@ -114,8 +115,8 @@ func main() {
 	Board := board.New()
 	Snake := snake.New(Board)
 	Apple := apple.New(Board)
-	Timer := timer.New(time.Hour*100, timer.WithInterval(time.Millisecond*100))
-	program := tea.NewProgram(newModel(Board, Snake, Apple, Timer))
+	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * 100))
+	program := tea.NewProgram(newModel(Board, Snake, Apple, Stopwatch))
 	if _, err := program.Run(); err != nil {
 		fmt.Printf("\nProblem Happened: %s", err)
 		os.Exit(1)
