@@ -53,7 +53,13 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.ChangePos(snake.Right)
 		}
 	case timer.TickMsg:
-		if board.CheckBoundries(m.Body[0].X, m.Body[0].Y, m.Height, m.Width) {
+		curr := board.Position{
+			X: m.Body[0].X, Y: m.Body[0].Y,
+		}
+		if board.CheckBoundries(curr, m.Height, m.Width) {
+			return m, tea.Quit
+		}
+		if m.CheckHitBody(curr) {
 			return m, tea.Quit
 		}
 		m.UpdateBody(m.Board, m.Apple)
@@ -80,14 +86,14 @@ func (m model) View() tea.View {
 		for x := 0; x < m.Width; x++ {
 			curr := board.Position{X: x, Y: y}
 			if m.Snake.CheckPosBody(curr) {
-				if board.CheckBoundries(m.Body[0].X, m.Body[0].Y, m.Height, m.Width) {
+				if board.CheckBoundries(curr, m.Height, m.Width) {
 					line.WriteString("X")
 				} else {
 					line.WriteString("■")
 				}
 			} else if m.Apple.Pos == curr {
 				line.WriteString("0")
-			} else if board.CheckBoundries(x, y, m.Height, m.Width) {
+			} else if board.CheckBoundries(curr, m.Height, m.Width) {
 				line.WriteString("=")
 			} else {
 				line.WriteString(" ")

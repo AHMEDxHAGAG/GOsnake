@@ -20,10 +20,9 @@ func New(gameBoard *board.Board) *Apple {
 	return apple
 }
 
-func (apple *Apple) NextApple(board *board.Board, snakeBody []board.Position) {
-	pos := board.GetRandomPos()
+func (apple *Apple) NextApple(boardGame *board.Board, snakeBody []board.Position) {
 	for {
-		pos = board.GetRandomPos()
+		pos := boardGame.GetRandomPos()
 		good := !slices.Contains(snakeBody, pos)
 		if good {
 			apple.Pos = pos

@@ -17,7 +17,6 @@ type Board struct {
 	Height int
 }
 
-// TODO : need to find a way how to get the dimensions of the board (terminal)
 func New() *Board {
 	return &Board{
 		Width:  3,
@@ -43,6 +42,6 @@ func (b *Board) SetBoardDimensions(dimensions tea.WindowSizeMsg) {
 	b.Width = dimensions.Width
 }
 
-func CheckBoundries(x, y, maxH, maxW int) bool {
-	return y == 0 || x == 0 || y == (maxH-2) || x == (maxW-1)
+func CheckBoundries(pos Position, maxH, maxW int) bool {
+	return pos.Y == 0 || pos.X == 0 || pos.Y == (maxH-2) || pos.X == (maxW-1)
 }
