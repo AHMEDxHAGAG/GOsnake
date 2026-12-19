@@ -80,7 +80,7 @@ func (m model) View() tea.View {
 	var boardGame strings.Builder
 	for y := 0; y < m.Height; y++ {
 		var line strings.Builder
-		for x := 0; x < m.Width; x++ {
+		for x := 0; x < (m.Width/2)+1; x++ {
 			curr := board.Position{X: x, Y: y}
 			if m.Snake.CheckPosBody(curr) {
 				if board.CheckBoundries(curr, m.Height, m.Width) {
@@ -95,6 +95,8 @@ func (m model) View() tea.View {
 			} else {
 				line.WriteString(" ")
 			}
+			line.WriteString(" ")
+
 		}
 		boardGame.WriteString(line.String())
 		boardGame.WriteString("\n")
