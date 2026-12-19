@@ -42,3 +42,7 @@ func (b *Board) SetBoardDimensions(dimensions tea.WindowSizeMsg) {
 	b.Height = dimensions.Height
 	b.Width = dimensions.Width
 }
+
+func CheckBoundries(x, y, maxH, maxW int) bool {
+	return y == 0 || x == 0 || y == (maxH-2) || x == (maxW-1)
+}

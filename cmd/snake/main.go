@@ -65,12 +65,16 @@ func (m model) View() tea.View {
 		var line strings.Builder
 		for x := 0; x < m.Width; x++ {
 			curr := board.Position{X: x, Y: y}
-			if y == 0 || x == 0 || y == (m.Height-2) || x == (m.Width-1) {
-				line.WriteString("=")
+			if m.Snake.CheckPosBody(curr) {
+				if board.CheckBoundries(m.Body[0].X, m.Body[0].Y, m.Height, m.Width) {
+					line.WriteString("X")
+				} else {
+					line.WriteString("■")
+				}
 			} else if m.Apple.Pos == curr {
 				line.WriteString("0")
-			} else if m.Snake.CheckPosBody(curr) {
-				line.WriteString("■")
+			} else if board.CheckBoundries(x, y, m.Height, m.Width) {
+				line.WriteString("=")
 			} else {
 				line.WriteString(" ")
 			}

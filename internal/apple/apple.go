@@ -12,11 +12,12 @@ type Apple struct {
 	Pos   board.Position
 }
 
-func New(board *board.Board) *Apple {
-	return &Apple{
-		0,
-		board.GetRandomPos(),
-	}
+func New(gameBoard *board.Board) *Apple {
+	apple := &Apple{Count: 0}
+	apple.NextApple(gameBoard, []board.Position{
+		{X: 1, Y: 1},
+	})
+	return apple
 }
 
 func (apple *Apple) NextApple(board *board.Board, snakeBody []board.Position) {
