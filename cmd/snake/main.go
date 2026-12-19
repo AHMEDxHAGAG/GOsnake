@@ -53,6 +53,9 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.ChangePos(snake.Right)
 		}
 	case timer.TickMsg:
+		if board.CheckBoundries(m.Body[0].X, m.Body[0].Y, m.Height, m.Width) {
+			return m, tea.Quit
+		}
 		m.UpdateBody(m.Board, m.Apple)
 		var cmd tea.Cmd
 		m.timer, cmd = m.timer.Update(msg)
