@@ -41,13 +41,13 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		switch msg.String() {
 		case "q", "ctrl+c":
 			return m, tea.Quit
-		case "w":
+		case "w", "up":
 			m.ChangePos(snake.Up)
-		case "a":
+		case "a", "left":
 			m.ChangePos(snake.Left)
-		case "s":
+		case "s", "down":
 			m.ChangePos(snake.Down)
-		case "d":
+		case "d", "right":
 			m.ChangePos(snake.Right)
 		case "space", "p":
 			return m, m.stopwatch.Toggle()
@@ -72,7 +72,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 func (m model) View() tea.View {
 	game := ""
 	gameName := "GOsnake"
-	commands := "wasd for controls, q/ctrl+c for quit, p/space for pause"
+	commands := "wasd/↑←↓→ for controls, q/ctrl+c for quit, p/space for pause"
 	score := fmt.Sprintf("Score: %d", m.Count)
 	total := m.Width - (len(gameName) + len(commands) + len(score))
 	var title strings.Builder

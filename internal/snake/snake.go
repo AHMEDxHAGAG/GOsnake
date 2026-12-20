@@ -34,6 +34,22 @@ func New(board *board.Board) *Snake {
 }
 
 func (s *Snake) ChangePos(newDir Direction) {
+	if len(s.Body) > 1 {
+		var preHeadDir Direction
+		switch {
+		case s.Body[0].X-s.Body[1].X == -1:
+			preHeadDir = Right
+		case s.Body[0].X-s.Body[1].X == 1:
+			preHeadDir = Left
+		case s.Body[0].Y-s.Body[1].Y == 1:
+			preHeadDir = Up
+		case s.Body[0].Y-s.Body[1].Y == -1:
+			preHeadDir = Down
+		}
+		if preHeadDir == newDir {
+			return
+		}
+	}
 	s.Direction = newDir
 }
 
