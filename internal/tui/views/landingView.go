@@ -28,9 +28,13 @@ func landingBoardComponent(
 		Bold(true).
 		Foreground(tone.Julep).
 		Render(
-			figure.NewFigure("Snake Game", "doom", true).String(),
+			figure.NewFigure("GOsnake", "doom", true).String(),
 		)
-	landingContent += title + "\n\n"
+	landingContent += title + "\n" +
+		lipgloss.NewStyle().Foreground(tone.Dew).Render("Game Difficulity Can Be Changed By Resizing The Panel, The Smaller Panel Means Higher Difficulity") +
+		"\n" +
+		lipgloss.NewStyle().Foreground(tone.Sakura).Render("*You Cant Change The Panel Size After The Game Starts*") +
+		"\n\n"
 
 	gameOptions := lipgloss.NewStyle().
 		AlignHorizontal(lipgloss.Left).

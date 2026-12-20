@@ -12,6 +12,7 @@ import (
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/mode"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/tui/views"
 )
 
 type Model struct {
@@ -20,10 +21,10 @@ type Model struct {
 	Board     *board.Board
 	Mode      mode.Mode
 	Stopwatch stopwatch.Model
-	Page      Page
+	Page      views.Page
 }
 
-func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, mode mode.Mode, stopwatch stopwatch.Model, page Page) Model {
+func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, mode mode.Mode, stopwatch stopwatch.Model, page views.Page) Model {
 	return Model{
 		Board:     board,
 		Snake:     snake,
@@ -39,7 +40,7 @@ func StartTui() {
 	Snake := snake.New(Board)
 	Apple := apple.New(Board)
 	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * 100))
-	Page := Landing
+	Page := views.Landing
 	program := tea.NewProgram(newModel(Board, Snake, Apple, mode.DefaultMode, Stopwatch, Page))
 	if _, err := program.Run(); err != nil {
 		fmt.Printf("\nProblem Happened: %s", err)

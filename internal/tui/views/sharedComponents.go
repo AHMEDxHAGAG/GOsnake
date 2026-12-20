@@ -9,6 +9,17 @@ import (
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
 )
 
+type Page int
+
+const (
+	Landing Page = iota
+	Game
+	Pause
+	Unplayable
+	Lose
+	Win
+)
+
 const (
 	appleShape      = "🍎"
 	snakeBodyShape  = "🟩"

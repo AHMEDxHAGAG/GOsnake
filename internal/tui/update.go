@@ -6,6 +6,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/tui/views"
 )
 
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
@@ -36,10 +37,10 @@ func snakeUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.Snake.ChangePos(snake.Right)
 		case "space", "p":
 			switch m.Page {
-			case Game:
-				m.Page = Pause
-			case Pause:
-				m.Page = Game
+			case views.Game:
+				m.Page = views.Pause
+			case views.Pause:
+				m.Page = views.Game
 			}
 			return m, m.Stopwatch.Toggle()
 		}
