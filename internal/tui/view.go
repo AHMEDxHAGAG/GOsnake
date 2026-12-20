@@ -6,8 +6,24 @@ import (
 	"github.com/AHMEDxHAGAG/GOsnake/internal/tui/views"
 )
 
+type Page int
+
+const (
+	Landing Page = iota
+	Game
+	Pause
+	End
+)
+
 func (m Model) View() tea.View {
-	view := views.GameView(m.Snake, m.Apple, m.Board)
+	var view string
+	switch m.Page {
+	case Landing:
+	case Game:
+		view = views.GameView(m.Snake, m.Apple, m.Board)
+	case Pause:
+	case End:
+	}
 	v := tea.NewView(view)
 	v.AltScreen = true
 	v.WindowTitle = "GOsnake"

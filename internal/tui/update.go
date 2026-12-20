@@ -25,6 +25,12 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		case "d", "right":
 			m.Snake.ChangePos(snake.Right)
 		case "space", "p":
+			switch m.Page {
+			case Game:
+				m.Page = Pause
+			case Pause:
+				m.Page = Game
+			}
 			return m, m.Stopwatch.Toggle()
 		}
 	case stopwatch.TickMsg:

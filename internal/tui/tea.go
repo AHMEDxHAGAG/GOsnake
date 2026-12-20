@@ -18,14 +18,16 @@ type Model struct {
 	Apple     *apple.Apple
 	Board     *board.Board
 	Stopwatch stopwatch.Model
+	Page      Page
 }
 
-func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, stopwatch stopwatch.Model) Model {
+func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, stopwatch stopwatch.Model, page Page) Model {
 	return Model{
 		Board:     board,
 		Snake:     snake,
 		Apple:     apple,
 		Stopwatch: stopwatch,
+		Page:      page,
 	}
 }
 
@@ -34,7 +36,8 @@ func StartTui() {
 	Snake := snake.New(Board)
 	Apple := apple.New(Board)
 	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * 100))
-	program := tea.NewProgram(newModel(Board, Snake, Apple, Stopwatch))
+	Page := Game // TODO: change it to Landing when u finish implementing landingView.go
+	program := tea.NewProgram(newModel(Board, Snake, Apple, Stopwatch, Page))
 	if _, err := program.Run(); err != nil {
 		fmt.Printf("\nProblem Happened: %s", err)
 		os.Exit(1)
