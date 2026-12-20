@@ -22,8 +22,7 @@ func landingBoardComponent(
 		BorderStyle(lipgloss.NormalBorder()).
 		BorderForeground(tone.Charple).
 		BorderTop(true).BorderBottom(true).BorderRight(true).BorderLeft(true).
-		Width(int(Board.Width)).Height(int(Board.Height)).
-		Align(lipgloss.Center).AlignVertical(lipgloss.Center)
+		Width(int(Board.Width)).Height(int(Board.Height))
 	landingContent := ""
 	title := lipgloss.NewStyle().
 		Bold(true).
@@ -31,11 +30,30 @@ func landingBoardComponent(
 		Render(
 			figure.NewFigure("Snake Game", "doom", true).String(),
 		)
-	landingContent += title + "\n"
-	gameOptions := list.New("Default", "Timed").
-		Enumerator(list.Asterisk).
-		EnumeratorStyle(lipgloss.NewStyle().Foreground(tone.Charple)).
-		String()
+	landingContent += title + "\n\n"
+
+	gameOptions := lipgloss.NewStyle().
+		AlignHorizontal(lipgloss.Left).
+		Render(
+			list.New("Default", "Timed").
+				Enumerator(func(items list.Items, index int) string {
+					space := ""
+					if Curr == mode.Mode(index) {
+						space = "Pick -> "
+					}
+					return space
+				}).
+				EnumeratorStyle(
+					lipgloss.NewStyle().
+						Bold(true).
+						Foreground(tone.Charple),
+				).
+				String(),
+		)
 	landingContent += gameOptions
-	return border.Render(landingContent)
+	return border.Render(
+		lipgloss.NewStyle().
+			Width(int(Board.Width)).Height(int(Board.Height)).
+			AlignVertical(lipgloss.Center).AlignHorizontal(lipgloss.Center).
+			Render(landingContent))
 }
