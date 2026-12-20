@@ -8,7 +8,7 @@ import (
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
 )
 
-func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
 		m.Board.SetBoardDimensions(msg)

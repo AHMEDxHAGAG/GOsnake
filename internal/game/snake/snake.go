@@ -74,16 +74,18 @@ func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple) {
 	}
 }
 
-func (s *Snake) CheckPosBody(pos board.Position) bool {
-	return slices.Contains(s.Body, pos)
+func (s *Snake) CheckPosBody(pos board.Position) (bool, int) {
+	for i := range s.Body {
+		if pos == s.Body[i] {
+			return true, i
+		}
+	}
+	return false, -1
 }
 
 func (s *Snake) CheckHitBody(pos board.Position) bool {
 	for i := range s.Body {
-		if i == 0 {
-			continue
-		}
-		if pos == s.Body[i] {
+		if (pos == s.Body[i]) && (i != 0) {
 			return true
 		}
 	}

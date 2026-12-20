@@ -3,6 +3,6 @@ package tui
 
 import tea "charm.land/bubbletea/v2"
 
-func (m model) Init() tea.Cmd {
+func (m Model) Init() tea.Cmd {
 	return m.Stopwatch.Init()
 }

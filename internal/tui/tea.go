@@ -13,15 +13,15 @@ import (
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
 )
 
-type model struct {
+type Model struct {
 	Snake     *snake.Snake
 	Apple     *apple.Apple
 	Board     *board.Board
 	Stopwatch stopwatch.Model
 }
 
-func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, stopwatch stopwatch.Model) model {
-	return model{
+func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, stopwatch stopwatch.Model) Model {
+	return Model{
 		Board:     board,
 		Snake:     snake,
 		Apple:     apple,
