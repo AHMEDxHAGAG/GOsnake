@@ -4,6 +4,6 @@ package mode
 type Mode int
 
 const (
-	DefaultMode Mode = iota
+	Default Mode = iota
 	Timed
 )

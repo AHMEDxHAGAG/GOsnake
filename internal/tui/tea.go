@@ -41,7 +41,7 @@ func StartTui() {
 	Apple := apple.New(Board)
 	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * 100))
 	Page := views.Landing
-	program := tea.NewProgram(newModel(Board, Snake, Apple, mode.DefaultMode, Stopwatch, Page))
+	program := tea.NewProgram(newModel(Board, Snake, Apple, mode.Default, Stopwatch, Page))
 	if _, err := program.Run(); err != nil {
 		fmt.Printf("\nProblem Happened: %s", err)
 		os.Exit(1)
