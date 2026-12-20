@@ -47,10 +47,6 @@ func (b *Board) SetBoardDimensions(dimensions tea.WindowSizeMsg) {
 	b.Width = dimensions.Width
 }
 
-func CheckBoundries(pos Position, maxH, maxW int) bool {
-	if maxW%2 == 0 {
-		return pos.Y == 0 || pos.X == 0 || pos.Y == (maxH-2) || pos.X == (maxW/2)-1
-	} else {
-		return pos.Y == 0 || pos.X == 0 || pos.Y == (maxH-2) || pos.X == (maxW/2)
-	}
+func CheckBoundries(pos Position, maxH, maxW int) (xBoundry bool, yBoundry bool) {
+	return pos.X == (maxW/2)-1 || pos.X == 0, pos.Y == (maxH-2) || pos.Y == 0
 }

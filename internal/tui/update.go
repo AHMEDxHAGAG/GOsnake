@@ -37,7 +37,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		curr := board.Position{
 			X: m.Snake.Body[0].X, Y: m.Snake.Body[0].Y,
 		}
-		if board.CheckBoundries(curr, m.Board.Height, m.Board.Width) {
+		if xBoundry, yBoundry := board.CheckBoundries(curr, m.Board.Height, m.Board.Width); xBoundry || yBoundry {
 			return m, tea.Quit
 		}
 		if m.Snake.CheckHitBody(curr) {
