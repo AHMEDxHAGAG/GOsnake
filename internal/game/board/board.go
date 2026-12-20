@@ -48,5 +48,9 @@ func (b *Board) SetBoardDimensions(dimensions tea.WindowSizeMsg) {
 }
 
 func CheckBoundries(pos Position, maxH, maxW int) (xBoundry bool, yBoundry bool) {
-	return pos.X == (maxW/2)-1 || pos.X == 0, pos.Y == (maxH-2) || pos.Y == 0
+	if maxW%2 == 0 {
+		return pos.X == (maxW/2)-1 || pos.X == 0, pos.Y == (maxH-2) || pos.Y == 0
+	} else {
+		return pos.X == (maxW/2) || pos.X == 0, pos.Y == (maxH-2) || pos.Y == 0
+	}
 }

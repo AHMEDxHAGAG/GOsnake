@@ -16,7 +16,7 @@ const (
 	snakeDeathShape = "❌"
 	emptyShape      = " "
 	hBorderShape    = "――"
-	vBorderShape    = "│"
+	vBorderShape    = "│ "
 )
 
 func titleComponent(Board *board.Board, Apple *apple.Apple) string {
