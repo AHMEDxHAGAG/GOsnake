@@ -10,6 +10,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/apple"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/mode"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
 )
 
@@ -17,15 +18,17 @@ type Model struct {
 	Snake     *snake.Snake
 	Apple     *apple.Apple
 	Board     *board.Board
+	Mode      mode.Mode
 	Stopwatch stopwatch.Model
 	Page      Page
 }
 
-func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, stopwatch stopwatch.Model, page Page) Model {
+func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, mode mode.Mode, stopwatch stopwatch.Model, page Page) Model {
 	return Model{
 		Board:     board,
 		Snake:     snake,
 		Apple:     apple,
+		Mode:      mode,
 		Stopwatch: stopwatch,
 		Page:      page,
 	}
@@ -37,7 +40,7 @@ func StartTui() {
 	Apple := apple.New(Board)
 	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * 100))
 	Page := Landing
-	program := tea.NewProgram(newModel(Board, Snake, Apple, Stopwatch, Page))
+	program := tea.NewProgram(newModel(Board, Snake, Apple, mode.DefaultMode, Stopwatch, Page))
 	if _, err := program.Run(); err != nil {
 		fmt.Printf("\nProblem Happened: %s", err)
 		os.Exit(1)

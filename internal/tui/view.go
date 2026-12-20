@@ -21,7 +21,7 @@ func (m Model) View() tea.View {
 	var view string
 	switch m.Page {
 	case Landing:
-		view = views.LandingView(m.Board)
+		view = views.LandingView(m.Board, m.Mode)
 	case Game:
 		view = views.GameView(m.Snake, m.Apple, m.Board)
 	case Pause:
