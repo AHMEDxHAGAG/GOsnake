@@ -12,7 +12,10 @@ import (
 func snakeUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
-		m.Page = views.Unplayable
+		m.Board.SetBoardDimensions(msg)
+		if !board.CheckPanelSize(m.Board.Height, m.Board.Width, m.Board.OrgHeight, m.Board.OrgWidth) {
+			m.Page = views.Unplayable
+		}
 	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "q", "ctrl+c":

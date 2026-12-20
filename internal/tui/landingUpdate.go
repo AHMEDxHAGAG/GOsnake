@@ -19,6 +19,7 @@ func landingUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 		case "s", "down":
 			m.Mode = mode.Timed
 		case "enter":
+			m.Board.SetOrgBoardDimensions(m.Board.Height, m.Board.Width)
 			m.Page = views.Game
 		}
 	}

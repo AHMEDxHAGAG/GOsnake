@@ -13,8 +13,10 @@ type Position struct {
 }
 
 type Board struct {
-	Width  int
-	Height int
+	Width     int
+	Height    int
+	OrgWidth  int
+	OrgHeight int
 }
 
 func New() *Board {
@@ -47,6 +49,11 @@ func (b *Board) SetBoardDimensions(dimensions tea.WindowSizeMsg) {
 	b.Width = dimensions.Width
 }
 
+func (b *Board) SetOrgBoardDimensions(Height, Width int) {
+	b.OrgHeight = Height
+	b.OrgWidth = Width
+}
+
 func CheckBoundries(pos Position, maxH, maxW int) (xBoundry bool, yBoundry bool) {
 	if maxW%2 == 0 {
 		return pos.X == (maxW/2)-1 || pos.X == 0, pos.Y == (maxH-2) || pos.Y == 0
@@ -61,4 +68,8 @@ func CalcRightBoundry(maxW int) int {
 	} else {
 		return (maxW / 2)
 	}
+}
+
+func CheckPanelSize(nowH, nowW, orgH, orgW int) bool {
+	return nowH == orgH && nowW == orgW
 }
