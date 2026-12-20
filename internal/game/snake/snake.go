@@ -4,8 +4,8 @@ package snake
 import (
 	"slices"
 
-	"github.com/AHMEDxHAGAG/GOsnake/internal/apple"
-	"github.com/AHMEDxHAGAG/GOsnake/internal/board"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/apple"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
 )
 
 type Direction int

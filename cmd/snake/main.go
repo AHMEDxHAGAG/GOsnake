@@ -8,16 +8,16 @@ import (
 
 	"charm.land/bubbles/v2/stopwatch"
 	tea "charm.land/bubbletea/v2"
-	"github.com/AHMEDxHAGAG/GOsnake/internal/apple"
-	"github.com/AHMEDxHAGAG/GOsnake/internal/board"
-	"github.com/AHMEDxHAGAG/GOsnake/internal/snake"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/apple"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
 )
 
 type model struct {
-	*snake.Snake
-	*apple.Apple
-	*board.Board
-	stopwatch stopwatch.Model
+	Snake     *snake.Snake
+	Apple     *apple.Apple
+	Board     *board.Board
+	Stopwatch stopwatch.Model
 }
 
 func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, stopwatch stopwatch.Model) model {
@@ -25,47 +25,47 @@ func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, stopwa
 		Board:     board,
 		Snake:     snake,
 		Apple:     apple,
-		stopwatch: stopwatch,
+		Stopwatch: stopwatch,
 	}
 }
 
 func (m model) Init() tea.Cmd {
-	return m.stopwatch.Init()
+	return m.Stopwatch.Init()
 }
 
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
-		m.SetBoardDimensions(msg)
+		m.Board.SetBoardDimensions(msg)
 	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "q", "ctrl+c":
 			return m, tea.Quit
 		case "w", "up":
-			m.ChangePos(snake.Up)
+			m.Snake.ChangePos(snake.Up)
 		case "a", "left":
-			m.ChangePos(snake.Left)
+			m.Snake.ChangePos(snake.Left)
 		case "s", "down":
-			m.ChangePos(snake.Down)
+			m.Snake.ChangePos(snake.Down)
 		case "d", "right":
-			m.ChangePos(snake.Right)
+			m.Snake.ChangePos(snake.Right)
 		case "space", "p":
-			return m, m.stopwatch.Toggle()
+			return m, m.Stopwatch.Toggle()
 		}
 	case stopwatch.TickMsg:
 		curr := board.Position{
-			X: m.Body[0].X, Y: m.Body[0].Y,
+			X: m.Snake.Body[0].X, Y: m.Snake.Body[0].Y,
 		}
-		if board.CheckBoundries(curr, m.Height, m.Width) {
+		if board.CheckBoundries(curr, m.Board.Height, m.Board.Width) {
 			return m, tea.Quit
 		}
-		if m.CheckHitBody(curr) {
+		if m.Snake.CheckHitBody(curr) {
 			return m, tea.Quit
 		}
-		m.UpdateBody(m.Board, m.Apple)
+		m.Snake.UpdateBody(m.Board, m.Apple)
 	}
 	var cmd tea.Cmd
-	m.stopwatch, cmd = m.stopwatch.Update(msg)
+	m.Stopwatch, cmd = m.Stopwatch.Update(msg)
 	return m, cmd
 }
 
@@ -73,8 +73,8 @@ func (m model) View() tea.View {
 	game := ""
 	gameName := "GOsnake"
 	commands := "wasd/↑←↓→ for controls, q/ctrl+c for quit, p/space for pause"
-	score := fmt.Sprintf("Score: %d", m.Count)
-	total := m.Width - (len(gameName) + len(commands) + len(score))
+	score := fmt.Sprintf("Score: %d", m.Apple.Count)
+	total := m.Board.Width - (len(gameName) + len(commands) + len(score))
 	var title strings.Builder
 	title.WriteString(gameName)
 	for j := 0; j < total/2; j++ {
@@ -88,19 +88,19 @@ func (m model) View() tea.View {
 	title.WriteString(score)
 	game += title.String() + "\n"
 	var boardGame strings.Builder
-	for y := 0; y < m.Height; y++ {
+	for y := 0; y < m.Board.Height; y++ {
 		var line strings.Builder
-		for x := 0; x < (m.Width/2)+1; x++ {
+		for x := 0; x < (m.Board.Width/2)+1; x++ {
 			curr := board.Position{X: x, Y: y}
 			if m.Snake.CheckPosBody(curr) {
-				if board.CheckBoundries(curr, m.Height, m.Width) {
+				if board.CheckBoundries(curr, m.Board.Height, m.Board.Width) {
 					line.WriteString("X")
 				} else {
 					line.WriteString("■")
 				}
 			} else if m.Apple.Pos == curr {
 				line.WriteString("0")
-			} else if board.CheckBoundries(curr, m.Height, m.Width) {
+			} else if board.CheckBoundries(curr, m.Board.Height, m.Board.Width) {
 				line.WriteString("=")
 			} else {
 				line.WriteString(" ")

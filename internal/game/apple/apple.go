@@ -4,7 +4,7 @@ package apple
 import (
 	"slices"
 
-	"github.com/AHMEDxHAGAG/GOsnake/internal/board"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
 )
 
 type Apple struct {
