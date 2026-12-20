@@ -9,22 +9,24 @@ import (
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
 )
 
-func PauseView(
+func MessageView(
 	Snake *snake.Snake,
 	Apple *apple.Apple,
 	Board *board.Board,
+	Msg string,
 ) string {
-	return titleComponent(Board, Apple) + pauseBoardComponent(Board)
+	return titleComponent(Board, Apple) + messageBoardComponent(Board, Msg)
 }
 
-func pauseBoardComponent(
+func messageBoardComponent(
 	Board *board.Board,
+	Msg string,
 ) string {
 	var boardGame strings.Builder
 	for y := 0; y < Board.Height; y++ {
 		var line strings.Builder
-		if y == (Board.Height/2)-1 {
-			for x := 0; x < board.CalcRightBoundry(Board.Width)/2; x++ {
+		if y == (Board.Height/2)-2 {
+			for x := 0; x <= board.CalcRightBoundry(Board.Width)/2-((len(Msg)/2)-1); x++ {
 				curr := board.Position{X: x, Y: y}
 				if xBoundry, _ := board.CheckBoundries(curr, Board.Height, Board.Width); xBoundry {
 					line.WriteString(vBorderShape)
@@ -35,8 +37,8 @@ func pauseBoardComponent(
 					line.WriteString(emptyShape + emptyShape)
 				}
 			}
-			line.WriteString("Paused")
-			for x := board.CalcRightBoundry(Board.Width)/2 + len("Pau"); x <= Board.Width; x++ {
+			line.WriteString(Msg)
+			for x := board.CalcRightBoundry(Board.Width)/2 + (len(Msg) / 2); x <= Board.Width; x++ {
 				curr := board.Position{X: x, Y: y}
 				if xBoundry, _ := board.CheckBoundries(curr, Board.Height, Board.Width); xBoundry {
 					line.WriteString(vBorderShape)
