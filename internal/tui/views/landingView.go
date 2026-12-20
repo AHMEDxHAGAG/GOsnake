@@ -57,7 +57,7 @@ func landingBoardComponent(
 	landingContent += gameOptions
 	return border.Render(
 		lipgloss.NewStyle().
-			Width(int(Board.Width)).Height(int(Board.Height)).
+			Width(int(Board.Width)).Height(Board.Height - 3).
 			AlignVertical(lipgloss.Center).AlignHorizontal(lipgloss.Center).
 			Render(landingContent))
 }
