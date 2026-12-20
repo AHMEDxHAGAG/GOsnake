@@ -23,28 +23,28 @@ func pauseBoardComponent(
 	var boardGame strings.Builder
 	for y := 0; y < Board.Height; y++ {
 		var line strings.Builder
-		if y == (Board.Height / 2) {
-			for x := 1; x <= (Board.Width/4)-len("Pa"); x++ {
+		if y == (Board.Height/2)-1 {
+			for x := 0; x < board.CalcRightBoundry(Board.Width)/2; x++ {
 				curr := board.Position{X: x, Y: y}
 				if xBoundry, _ := board.CheckBoundries(curr, Board.Height, Board.Width); xBoundry {
 					line.WriteString(vBorderShape)
 					if Board.Width%2 == 0 {
-						line.WriteString(hBorderShape)
+						line.WriteString(emptyShape)
 					}
 				} else {
-					line.WriteString(hBorderShape)
+					line.WriteString(emptyShape + emptyShape)
 				}
 			}
 			line.WriteString("Paused")
-			for x := Board.Width / 4; x < Board.Width/2-1; x++ {
+			for x := board.CalcRightBoundry(Board.Width)/2 + len("Pau"); x <= Board.Width; x++ {
 				curr := board.Position{X: x, Y: y}
 				if xBoundry, _ := board.CheckBoundries(curr, Board.Height, Board.Width); xBoundry {
 					line.WriteString(vBorderShape)
 					if Board.Width%2 == 0 {
-						line.WriteString(hBorderShape)
+						line.WriteString(emptyShape)
 					}
 				} else {
-					line.WriteString(hBorderShape)
+					line.WriteString(emptyShape + emptyShape)
 				}
 			}
 			boardGame.WriteString(line.String())
