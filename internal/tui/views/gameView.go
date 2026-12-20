@@ -38,8 +38,6 @@ func snakeBoardComponent(Snake *snake.Snake,
 			} else if xBoundry, yBoundry := board.CheckBoundries(curr, Board.Height, Board.Width); xBoundry || yBoundry {
 				if yBoundry {
 					line.WriteString(hBorderShape)
-				} else if xBoundry && Board.Width%2 == 0 && x != 0 {
-					line.WriteString(emptyShape + vBorderShape)
 				} else {
 					line.WriteString(vBorderShape)
 				}
