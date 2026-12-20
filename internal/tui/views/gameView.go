@@ -9,14 +9,16 @@ import (
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
 )
 
-func GameView(Snake *snake.Snake,
+func GameView(
+	Snake *snake.Snake,
 	Apple *apple.Apple,
 	Board *board.Board,
 ) string {
 	return titleComponent(Board, Apple) + snakeBoardComponent(Snake, Apple, Board)
 }
 
-func snakeBoardComponent(Snake *snake.Snake,
+func snakeBoardComponent(
+	Snake *snake.Snake,
 	Apple *apple.Apple,
 	Board *board.Board,
 ) string {
@@ -40,6 +42,9 @@ func snakeBoardComponent(Snake *snake.Snake,
 					line.WriteString(hBorderShape)
 				} else {
 					line.WriteString(vBorderShape)
+					if Board.Width%2 == 0 {
+						line.WriteString(emptyShape)
+					}
 				}
 			} else {
 				line.WriteString(emptyShape + emptyShape)

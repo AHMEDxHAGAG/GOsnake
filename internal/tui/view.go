@@ -22,6 +22,7 @@ func (m Model) View() tea.View {
 	case Game:
 		view = views.GameView(m.Snake, m.Apple, m.Board)
 	case Pause:
+		view = views.PauseView(m.Snake, m.Apple, m.Board)
 	case End:
 	}
 	v := tea.NewView(view)
