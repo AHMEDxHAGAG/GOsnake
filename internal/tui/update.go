@@ -9,6 +9,16 @@ import (
 )
 
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	// switch m.Page {
+	// case Game:
+	// 	return snakeUpdate(m, msg)
+	// }
+	// return m, nil
+
+	return snakeUpdate(m, msg)
+}
+
+func snakeUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
 		m.Board.SetBoardDimensions(msg)

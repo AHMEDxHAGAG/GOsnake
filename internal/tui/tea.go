@@ -36,7 +36,7 @@ func StartTui() {
 	Snake := snake.New(Board)
 	Apple := apple.New(Board)
 	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * 100))
-	Page := Game // TODO: change it to Landing when u finish implementing landingView.go
+	Page := Landing
 	program := tea.NewProgram(newModel(Board, Snake, Apple, Stopwatch, Page))
 	if _, err := program.Run(); err != nil {
 		fmt.Printf("\nProblem Happened: %s", err)
