@@ -21,8 +21,7 @@ const (
 
 const (
 	appleShape      = "🍎"
-	snakeBodyShape  = "🟩"
-	snakeHeadShape  = "🟢"
+	snakeShape      = "⬤ "
 	snakeDeathShape = "X"
 	emptyShape      = " "
 	hBorderShape    = "――"

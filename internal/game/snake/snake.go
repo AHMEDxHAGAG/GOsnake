@@ -80,13 +80,8 @@ func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple, sp speed.Spee
 	return sp
 }
 
-func (s *Snake) CheckPosBody(pos board.Position) (bool, int) {
-	for i := range s.Body {
-		if pos == s.Body[i] {
-			return true, i
-		}
-	}
-	return false, -1
+func (s *Snake) CheckPosBody(pos board.Position) bool {
+	return slices.Contains(s.Body, pos)
 }
 
 func (s *Snake) CheckHitBody(pos board.Position) bool {
