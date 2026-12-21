@@ -6,6 +6,8 @@ import (
 
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/apple"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/mode"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/speed"
 )
 
 type Direction int
@@ -53,7 +55,7 @@ func (s *Snake) ChangePos(newDir Direction) {
 	s.Direction = newDir
 }
 
-func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple) {
+func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple, sp speed.Speed, m mode.Mode) speed.Speed {
 	newPos := s.Body[0]
 	switch s.Direction {
 	case Up:
@@ -69,9 +71,13 @@ func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple) {
 	if apple.Pos == s.Body[0] {
 		apple.Count++
 		apple.NextApple(board, s.Body)
+		if m == mode.Default {
+			return speed.SpeedUp(sp)
+		}
 	} else {
 		s.Body = s.Body[:len(s.Body)-1]
 	}
+	return sp
 }
 
 func (s *Snake) CheckPosBody(pos board.Position) (bool, int) {

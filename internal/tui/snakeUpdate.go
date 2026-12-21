@@ -2,6 +2,8 @@
 package tui
 
 import (
+	"time"
+
 	"charm.land/bubbles/v2/stopwatch"
 	tea "charm.land/bubbletea/v2"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
@@ -36,12 +38,13 @@ func snakeUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 		if xBoundry, yBoundry := board.CheckBoundries(curr, m.Board.Height, m.Board.Width); xBoundry || yBoundry || m.Snake.CheckHitBody(curr) {
 			m.Page = views.End
 		}
-		m.Snake.UpdateBody(m.Board, m.Apple)
+		m.Speed = m.Snake.UpdateBody(m.Board, m.Apple, m.Speed, m.Mode)
 	}
 	if !board.CheckPanelSize(m.Board.Height, m.Board.Width, m.Board.OrgHeight, m.Board.OrgWidth) {
 		m.Page = views.Unplayable
 	}
 	var cmd tea.Cmd
 	m.Stopwatch, cmd = m.Stopwatch.Update(msg)
+	m.Stopwatch.Interval = m.Speed * time.Millisecond
 	return m, cmd
 }

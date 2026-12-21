@@ -12,6 +12,7 @@ import (
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/mode"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/speed"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/tui/views"
 )
 
@@ -22,9 +23,10 @@ type Model struct {
 	Mode      mode.Mode
 	Stopwatch stopwatch.Model
 	Page      views.Page
+	Speed     speed.Speed
 }
 
-func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, mode mode.Mode, stopwatch stopwatch.Model, page views.Page) Model {
+func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, mode mode.Mode, stopwatch stopwatch.Model, page views.Page, speed speed.Speed) Model {
 	return Model{
 		Board:     board,
 		Snake:     snake,
@@ -32,6 +34,7 @@ func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, mode m
 		Mode:      mode,
 		Stopwatch: stopwatch,
 		Page:      page,
+		Speed:     speed,
 	}
 }
 
@@ -47,8 +50,9 @@ func DefaultModel() Model {
 	Board := board.New()
 	Snake := snake.New(Board)
 	Apple := apple.New(Board)
-	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * 100))
+	Speed := speed.New()
+	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * Speed))
 	Page := views.Landing
 
-	return newModel(Board, Snake, Apple, mode.Default, Stopwatch, Page)
+	return newModel(Board, Snake, Apple, mode.Default, Stopwatch, Page, Speed)
 }
