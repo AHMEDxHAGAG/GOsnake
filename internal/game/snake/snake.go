@@ -4,10 +4,10 @@ package snake
 import (
 	"slices"
 
+	"charm.land/tone"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/apple"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
-	"github.com/AHMEDxHAGAG/GOsnake/internal/game/mode"
-	"github.com/AHMEDxHAGAG/GOsnake/internal/game/speed"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/utility"
 )
 
 type Direction int
@@ -24,6 +24,7 @@ type Body []board.Position
 type Snake struct {
 	Direction
 	Body
+	BodyColor []tone.Key
 }
 
 func New() *Snake {
@@ -41,6 +42,10 @@ func New() *Snake {
 			pos2,
 		},
 		Direction: Right,
+		BodyColor: []tone.Key{
+			tone.Hazy,
+			tone.Blush,
+		},
 	}
 }
 
@@ -64,7 +69,7 @@ func (s *Snake) ChangePos(newDir Direction) {
 	s.Direction = newDir
 }
 
-func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple, sp speed.Speed, m mode.Mode) speed.Speed {
+func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple, sp utility.Speed, m utility.Mode, t *utility.ColorTrack) utility.Speed {
 	newPos := s.Body[0]
 	switch s.Direction {
 	case Up:
@@ -78,10 +83,11 @@ func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple, sp speed.Spee
 	}
 	s.Body = slices.Insert(s.Body, 0, newPos)
 	if apple.Pos == s.Body[0] {
+		s.BodyColor = append(s.BodyColor, apple.Color)
 		apple.Count++
-		apple.NextApple(board, s.Body)
-		if m == mode.Default {
-			return speed.SpeedUp(sp)
+		apple.NextApple(board, s.Body, t)
+		if m == utility.Default {
+			return utility.SpeedUp(sp)
 		}
 	} else {
 		s.Body = s.Body[:len(s.Body)-1]
@@ -89,8 +95,13 @@ func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple, sp speed.Spee
 	return sp
 }
 
-func (s *Snake) CheckPosBody(pos board.Position) bool {
-	return slices.Contains(s.Body, pos)
+func (s *Snake) CheckPosBody(pos board.Position) (bool, int) {
+	for i := range s.Body {
+		if pos == s.Body[i] {
+			return true, i
+		}
+	}
+	return false, -1
 }
 
 func (s *Snake) CheckHitBody(pos board.Position) bool {

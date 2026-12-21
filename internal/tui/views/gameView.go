@@ -34,10 +34,10 @@ func snakeBoardComponent(
 		var line strings.Builder
 		for x := 1; x < (Board.Width / 2); x++ {
 			curr := board.Position{X: x, Y: y}
-			if ok := Snake.CheckPosBody(curr); ok {
-				line.WriteString(lipgloss.NewStyle().Foreground(tone.Charple).Render(snakeShape))
+			if ok, val := Snake.CheckPosBody(curr); ok {
+				line.WriteString(lipgloss.NewStyle().Foreground(Snake.BodyColor[val]).Render(snakeShape))
 			} else if Apple.Pos == curr {
-				line.WriteString(lipgloss.NewStyle().Foreground(tone.Chili).Render(appleShape))
+				line.WriteString(lipgloss.NewStyle().Foreground(Apple.Color).Render(appleShape))
 			} else {
 				line.WriteString(emptyShape + emptyShape)
 			}

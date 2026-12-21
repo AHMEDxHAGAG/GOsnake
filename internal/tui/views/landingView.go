@@ -6,17 +6,17 @@ import (
 	"charm.land/lipgloss/v2/list"
 	"charm.land/tone"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
-	"github.com/AHMEDxHAGAG/GOsnake/internal/game/mode"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/utility"
 	"github.com/common-nighthawk/go-figure"
 )
 
-func LandingView(Board *board.Board, Curr mode.Mode) string {
+func LandingView(Board *board.Board, Curr utility.Mode) string {
 	return landingBoardComponent(Board, Curr)
 }
 
 func landingBoardComponent(
 	Board *board.Board,
-	Curr mode.Mode,
+	Curr utility.Mode,
 ) string {
 	border := lipgloss.NewStyle().
 		BorderStyle(lipgloss.NormalBorder()).
@@ -42,7 +42,7 @@ func landingBoardComponent(
 			list.New("Default", "Timed").
 				Enumerator(func(items list.Items, index int) string {
 					space := ""
-					if Curr == mode.Mode(index) {
+					if Curr == utility.Mode(index) {
 						space = "Pick -> "
 					}
 					return space

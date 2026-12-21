@@ -38,7 +38,7 @@ func snakeUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 		if xBoundry, yBoundry := board.CheckBoundries(curr, m.Board.Height, m.Board.Width); xBoundry || yBoundry || m.Snake.CheckHitBody(curr) {
 			m.Page = views.End
 		}
-		m.Speed = m.Snake.UpdateBody(m.Board, m.Apple, m.Speed, m.Mode)
+		m.Speed = m.Snake.UpdateBody(m.Board, m.Apple, m.Speed, m.Mode, m.ColorTracker)
 	}
 	if !board.CheckPanelSize(m.Board.Height, m.Board.Width, m.Board.OrgHeight, m.Board.OrgWidth) {
 		m.Page = views.Unplayable

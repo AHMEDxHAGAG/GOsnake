@@ -1,11 +1,11 @@
-// Package speed
-package speed
+// Package utility
+package utility
 
 import "time"
 
 type Speed = time.Duration
 
-func New() Speed {
+func NewSpeed() Speed {
 	return 100
 }
 

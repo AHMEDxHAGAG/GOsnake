@@ -3,9 +3,8 @@ package tui
 import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/apple"
-	"github.com/AHMEDxHAGAG/GOsnake/internal/game/mode"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
-	"github.com/AHMEDxHAGAG/GOsnake/internal/game/speed"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/utility"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/tui/views"
 )
 
@@ -19,10 +18,11 @@ func endGameUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, tea.Quit
 		case "r":
 			m.Snake = snake.New()
-			m.Apple = apple.New(m.Board)
+			m.ColorTracker = utility.NewColorTracker()
+			m.Apple = apple.New(m.Board, m.ColorTracker)
 			m.Page = views.Landing
-			m.Mode = mode.Default
-			m.Speed = speed.New()
+			m.Mode = utility.Default
+			m.Speed = utility.NewSpeed()
 		}
 	}
 	var cmd tea.Cmd

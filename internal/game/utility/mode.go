@@ -1,5 +1,5 @@
 // Package mode
-package mode
+package utility
 
 type Mode int
 
