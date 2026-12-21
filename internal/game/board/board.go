@@ -28,7 +28,7 @@ func New() *Board {
 
 func (b *Board) GetCenterPos() Position {
 	return Position{
-		b.Width / 2, b.Height / 2,
+		CalcRightBoundry(b.Width) / 2, CalcRightBoundry(b.Height) / 2,
 	}
 }
 

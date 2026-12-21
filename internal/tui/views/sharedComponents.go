@@ -16,8 +16,7 @@ const (
 	Game
 	Pause
 	Unplayable
-	Lose
-	Win
+	End
 )
 
 const (

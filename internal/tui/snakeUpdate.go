@@ -33,11 +33,8 @@ func snakeUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 		curr := board.Position{
 			X: m.Snake.Body[0].X, Y: m.Snake.Body[0].Y,
 		}
-		if xBoundry, yBoundry := board.CheckBoundries(curr, m.Board.Height, m.Board.Width); xBoundry || yBoundry {
-			return m, tea.Quit
-		}
-		if m.Snake.CheckHitBody(curr) {
-			return m, tea.Quit
+		if xBoundry, yBoundry := board.CheckBoundries(curr, m.Board.Height, m.Board.Width); xBoundry || yBoundry || m.Snake.CheckHitBody(curr) {
+			m.Page = views.End
 		}
 		m.Snake.UpdateBody(m.Board, m.Apple)
 	}

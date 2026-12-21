@@ -36,14 +36,19 @@ func newModel(board *board.Board, snake *snake.Snake, apple *apple.Apple, mode m
 }
 
 func StartTui() {
+	program := tea.NewProgram(DefaultModel())
+	if _, err := program.Run(); err != nil {
+		fmt.Printf("\nProblem Happened: %s", err)
+		os.Exit(1)
+	}
+}
+
+func DefaultModel() Model {
 	Board := board.New()
 	Snake := snake.New(Board)
 	Apple := apple.New(Board)
 	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * 100))
 	Page := views.Landing
-	program := tea.NewProgram(newModel(Board, Snake, Apple, mode.Default, Stopwatch, Page))
-	if _, err := program.Run(); err != nil {
-		fmt.Printf("\nProblem Happened: %s", err)
-		os.Exit(1)
-	}
+
+	return newModel(Board, Snake, Apple, mode.Default, Stopwatch, Page)
 }

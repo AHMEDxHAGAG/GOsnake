@@ -12,9 +12,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return snakeUpdate(m, msg)
 	case views.Landing:
 		return landingUpdate(m, msg)
-	case views.Win:
-		return endGameUpdate(m, msg)
-	case views.Lose:
+	case views.End:
 		return endGameUpdate(m, msg)
 	case views.Unplayable:
 		return unPlayableUpdate(m, msg)

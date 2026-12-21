@@ -17,8 +17,8 @@ func (m Model) View() tea.View {
 		view = views.MessageView(m.Snake, m.Apple, m.Board, "Paused", "*Press p/space to resume the game*")
 	case views.Unplayable:
 		view = views.MessageView(m.Snake, m.Apple, m.Board, "Wrong Panel Size", "*Cant Change The Panel Size While Playing*")
-	case views.Lose:
-	case views.Win:
+	case views.End:
+		view = views.MessageView(m.Snake, m.Apple, m.Board, "Game Over", "*Press q to quit, r to restart*")
 	}
 	v := tea.NewView(view)
 	v.AltScreen = true

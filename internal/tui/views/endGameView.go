@@ -1,2 +1,0 @@
-// Package views
-package views
