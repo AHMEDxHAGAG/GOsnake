@@ -10,8 +10,8 @@ func New() Speed {
 }
 
 func SpeedUp(s Speed) Speed {
-	if s > 20 {
-		s -= 5
+	if s > 50 {
+		s -= 3
 	}
 	return s
 }
