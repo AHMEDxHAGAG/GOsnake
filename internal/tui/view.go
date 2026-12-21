@@ -14,9 +14,9 @@ func (m Model) View() tea.View {
 	case views.Game:
 		view = views.GameView(m.Snake, m.Apple, m.Board)
 	case views.Pause:
-		view = views.MessageView(m.Snake, m.Apple, m.Board, "Paused")
+		view = views.MessageView(m.Snake, m.Apple, m.Board, "Paused", "*Press p/space to resume the game*")
 	case views.Unplayable:
-		view = views.MessageView(m.Snake, m.Apple, m.Board, "Restore The Original Panel Size; Cant Chaneg The Panel Size While Playing")
+		view = views.MessageView(m.Snake, m.Apple, m.Board, "Wrong Panel Size", "*Cant Change The Panel Size While Playing*")
 	case views.Lose:
 	case views.Win:
 	}
