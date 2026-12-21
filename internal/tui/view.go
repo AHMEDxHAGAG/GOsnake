@@ -3,6 +3,7 @@ package tui
 
 import (
 	tea "charm.land/bubbletea/v2"
+	"charm.land/tone"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/tui/views"
 )
 
@@ -14,11 +15,11 @@ func (m Model) View() tea.View {
 	case views.Game:
 		view = views.GameView(m.Snake, m.Apple, m.Board)
 	case views.Pause:
-		view = views.MessageView(m.Snake, m.Apple, m.Board, "Paused", "*Press p/space to resume the game*")
+		view = views.MessageView(m.Snake, m.Apple, m.Board, "Paused", "*Press p/space to resume the game*", tone.Charple)
 	case views.Unplayable:
-		view = views.MessageView(m.Snake, m.Apple, m.Board, "Wrong Panel Size", "*Cant Change The Panel Size While Playing*")
+		view = views.MessageView(m.Snake, m.Apple, m.Board, "Wrong Panel Size", "*Cant Change The Panel Size While Playing*", tone.Pom)
 	case views.End:
-		view = views.MessageView(m.Snake, m.Apple, m.Board, "Game Over", "*Press q to quit, r to restart*")
+		view = views.MessageView(m.Snake, m.Apple, m.Board, "Game Over", "*Press q to quit, r to restart*", tone.Pom)
 	}
 	v := tea.NewView(view)
 	v.AltScreen = true

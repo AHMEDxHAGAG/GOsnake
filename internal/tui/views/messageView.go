@@ -16,18 +16,20 @@ func MessageView(
 	Board *board.Board,
 	BigMsg string,
 	SmallMsg string,
+	BorderColor tone.Key,
 ) string {
-	return titleComponent(Board, Apple) + messageBoardComponent(Board, BigMsg, SmallMsg)
+	return titleComponent(Board, Apple) + messageBoardComponent(Board, BigMsg, SmallMsg, BorderColor)
 }
 
 func messageBoardComponent(
 	Board *board.Board,
 	BigMsg string,
 	SmallMsg string,
+	BorderColor tone.Key,
 ) string {
 	border := lipgloss.NewStyle().
 		BorderStyle(lipgloss.NormalBorder()).
-		BorderForeground(tone.Charple).
+		BorderForeground(BorderColor).
 		BorderTop(true).BorderBottom(true).BorderRight(true).BorderLeft(true).
 		Width(int(Board.Width)).Height(int(Board.Height - 1))
 	content := ""
