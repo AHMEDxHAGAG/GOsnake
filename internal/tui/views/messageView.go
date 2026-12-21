@@ -29,7 +29,7 @@ func messageBoardComponent(
 		BorderStyle(lipgloss.NormalBorder()).
 		BorderForeground(tone.Charple).
 		BorderTop(true).BorderBottom(true).BorderRight(true).BorderLeft(true).
-		Width(int(Board.Width)).Height(int(Board.Height))
+		Width(int(Board.Width)).Height(int(Board.Height - 1))
 	content := ""
 	title := lipgloss.NewStyle().
 		Bold(true).
@@ -42,7 +42,7 @@ func messageBoardComponent(
 
 	return border.Render(
 		lipgloss.NewStyle().
-			Width(int(Board.Width)).Height(Board.Height - Board.Height/2).
+			Width(int(Board.Width)).Height(Board.Height/2 + 1).
 			AlignVertical(lipgloss.Center).AlignHorizontal(lipgloss.Center).
 			Render(content))
 }
