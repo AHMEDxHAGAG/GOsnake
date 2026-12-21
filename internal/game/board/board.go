@@ -21,8 +21,8 @@ type Board struct {
 
 func New() *Board {
 	return &Board{
-		Width:  50,
-		Height: 50,
+		Width:  10,
+		Height: 10,
 	}
 }
 

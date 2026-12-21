@@ -18,7 +18,8 @@ type Apple struct {
 func New(gameBoard *board.Board, tracker *utility.ColorTrack) *Apple {
 	apple := &Apple{Count: 0}
 	apple.NextApple(gameBoard, []board.Position{
-		{X: 50, Y: 50},
+		{X: 5, Y: 1},
+		{X: 4, Y: 1},
 	},
 		tracker,
 	)
