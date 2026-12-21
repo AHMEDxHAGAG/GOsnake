@@ -7,6 +7,7 @@ import (
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/apple"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/utility"
 	"github.com/common-nighthawk/go-figure"
 )
 
@@ -14,11 +15,12 @@ func MessageView(
 	Snake *snake.Snake,
 	Apple *apple.Apple,
 	Board *board.Board,
+	Mode utility.Mode,
 	BigMsg string,
 	SmallMsg string,
 	BorderColor tone.Key,
 ) string {
-	return titleComponent(Board, Apple) + messageBoardComponent(Board, BigMsg, SmallMsg, BorderColor)
+	return titleComponent(Board, Apple, Mode) + messageBoardComponent(Board, BigMsg, SmallMsg, BorderColor)
 }
 
 func messageBoardComponent(

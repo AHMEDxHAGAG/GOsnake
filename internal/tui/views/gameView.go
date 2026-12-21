@@ -9,14 +9,16 @@ import (
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/apple"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/utility"
 )
 
 func GameView(
 	Snake *snake.Snake,
 	Apple *apple.Apple,
 	Board *board.Board,
+	Mode utility.Mode,
 ) string {
-	return titleComponent(Board, Apple) + snakeBoardComponent(Snake, Apple, Board)
+	return titleComponent(Board, Apple, Mode) + snakeBoardComponent(Snake, Apple, Board)
 }
 
 func snakeBoardComponent(
