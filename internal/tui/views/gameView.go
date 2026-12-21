@@ -37,7 +37,7 @@ func snakeBoardComponent(
 			if ok := Snake.CheckPosBody(curr); ok {
 				line.WriteString(lipgloss.NewStyle().Foreground(tone.Charple).Render(snakeShape))
 			} else if Apple.Pos == curr {
-				line.WriteString(appleShape)
+				line.WriteString(lipgloss.NewStyle().Foreground(tone.Chili).Render(appleShape))
 			} else {
 				line.WriteString(emptyShape + emptyShape)
 			}

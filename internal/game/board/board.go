@@ -21,14 +21,8 @@ type Board struct {
 
 func New() *Board {
 	return &Board{
-		Width:  20,
-		Height: 20,
-	}
-}
-
-func (b *Board) GetCenterPos() Position {
-	return Position{
-		CalcRightBoundry(b.Width) / 2, CalcRightBoundry(b.Height) / 2,
+		Width:  50,
+		Height: 50,
 	}
 }
 

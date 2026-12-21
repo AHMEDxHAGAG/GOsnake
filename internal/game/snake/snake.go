@@ -26,10 +26,19 @@ type Snake struct {
 	Body
 }
 
-func New(board *board.Board) *Snake {
+func New() *Snake {
+	pos1 := board.Position{
+		X: 5,
+		Y: 1,
+	}
+	pos2 := board.Position{
+		X: pos1.X - 1,
+		Y: pos1.Y,
+	}
 	return &Snake{
 		Body: Body{
-			board.GetCenterPos(),
+			pos1,
+			pos2,
 		},
 		Direction: Right,
 	}

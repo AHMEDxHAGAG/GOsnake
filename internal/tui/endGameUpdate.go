@@ -18,7 +18,7 @@ func endGameUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 		case "q", "ctrl+c":
 			return m, tea.Quit
 		case "r":
-			m.Snake = snake.New(m.Board)
+			m.Snake = snake.New()
 			m.Apple = apple.New(m.Board)
 			m.Page = views.Landing
 			m.Mode = mode.Default

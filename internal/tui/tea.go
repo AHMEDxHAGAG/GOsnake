@@ -48,7 +48,7 @@ func StartTui() {
 
 func DefaultModel() Model {
 	Board := board.New()
-	Snake := snake.New(Board)
+	Snake := snake.New()
 	Apple := apple.New(Board)
 	Speed := speed.New()
 	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * Speed))

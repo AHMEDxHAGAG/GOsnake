@@ -20,12 +20,9 @@ const (
 )
 
 const (
-	appleShape      = "🍎"
-	snakeShape      = "⬤ "
-	snakeDeathShape = "X"
-	emptyShape      = " "
-	hBorderShape    = "――"
-	vBorderShape    = "│ "
+	appleShape = "⬤ "
+	snakeShape = "⬤ "
+	emptyShape = " "
 )
 
 func titleComponent(Board *board.Board, Apple *apple.Apple) string {
