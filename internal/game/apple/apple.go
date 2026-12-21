@@ -10,13 +10,15 @@ import (
 )
 
 type Apple struct {
-	Count int
-	Pos   board.Position
-	Color tone.Key
+	Count    int
+	MaxScore int
+	Pos      board.Position
+	Color    tone.Key
 }
 
 func New(gameBoard *board.Board, tracker *utility.ColorTrack) *Apple {
-	apple := &Apple{Count: 0}
+	maxScore := utility.GetMaxScore()
+	apple := &Apple{Count: 0, MaxScore: maxScore}
 	apple.NextApple(gameBoard, []board.Position{
 		{X: 5, Y: 1},
 		{X: 4, Y: 1},

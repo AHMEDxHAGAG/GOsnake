@@ -3,8 +3,8 @@ package views
 
 import (
 	"fmt"
-	"strings"
 
+	"charm.land/lipgloss/v2"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/apple"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
 )
@@ -26,19 +26,10 @@ const (
 )
 
 func titleComponent(Board *board.Board, Apple *apple.Apple) string {
-	gameName := "GOsnake"
 	commands := "wasd/Arrows to control, q/ctrl+c to quit, p/space to toggle pause"
-	score := fmt.Sprintf("Score: %d", Apple.Count)
-	total := Board.Width - (len(gameName) + len(commands) + len(score))
-	var title strings.Builder
-	title.WriteString(gameName)
-	for j := 0; j < total/2; j++ {
-		title.WriteString(" ")
-	}
-	title.WriteString(commands)
-	for j := 0; j < total/2; j++ {
-		title.WriteString(" ")
-	}
-	title.WriteString(score)
-	return title.String() + "\n"
+	score := fmt.Sprintf("Score: %d | Highest: %d", Apple.Count, Apple.MaxScore)
+	left := lipgloss.NewStyle().AlignHorizontal(lipgloss.Left).Width(len(score)).Render(score)
+	right := lipgloss.NewStyle().AlignHorizontal(lipgloss.Right).Width(Board.Width - len(score)).Render(commands)
+	title := lipgloss.NewStyle().AlignHorizontal(lipgloss.Center).Width(Board.Width)
+	return title.Render(left+right) + "\n"
 }

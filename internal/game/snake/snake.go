@@ -85,6 +85,9 @@ func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple, sp utility.Sp
 	if apple.Pos == s.Body[0] {
 		s.BodyColor = append(s.BodyColor, apple.Color)
 		apple.Count++
+		if apple.Count > apple.MaxScore {
+			apple.MaxScore = apple.Count
+		}
 		apple.NextApple(board, s.Body, t)
 		if m == utility.Default {
 			return utility.SpeedUp(sp)

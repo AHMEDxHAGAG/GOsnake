@@ -8,6 +8,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/snake"
+	"github.com/AHMEDxHAGAG/GOsnake/internal/game/utility"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/tui/views"
 )
 
@@ -18,6 +19,7 @@ func snakeUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "q", "ctrl+c":
+			utility.UpdateMaxScore(m.Apple.MaxScore)
 			return m, tea.Quit
 		case "w", "up":
 			m.Snake.ChangePos(snake.Up)
@@ -36,6 +38,7 @@ func snakeUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 			X: m.Snake.Body[0].X, Y: m.Snake.Body[0].Y,
 		}
 		if xBoundry, yBoundry := board.CheckBoundries(curr, m.Board.Height, m.Board.Width); xBoundry || yBoundry || m.Snake.CheckHitBody(curr) {
+			utility.UpdateMaxScore(m.Apple.MaxScore)
 			m.Page = views.End
 		}
 		m.Speed = m.Snake.UpdateBody(m.Board, m.Apple, m.Speed, m.Mode, m.ColorTracker)
