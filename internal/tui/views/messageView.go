@@ -19,8 +19,9 @@ func MessageView(
 	BigMsg string,
 	SmallMsg string,
 	BorderColor tone.Key,
+	Timer *utility.Timer,
 ) string {
-	return titleComponent(Board, Apple, Mode) + messageBoardComponent(Board, BigMsg, SmallMsg, BorderColor)
+	return titleComponent(Board, Apple, Mode, Timer) + messageBoardComponent(Board, BigMsg, SmallMsg, BorderColor)
 }
 
 func messageBoardComponent(

@@ -23,6 +23,7 @@ func endGameUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.Page = views.Landing
 			m.Mode = utility.Default
 			m.Speed = utility.NewSpeed()
+			m.Timer = utility.NewTimer()
 		}
 	}
 	var cmd tea.Cmd

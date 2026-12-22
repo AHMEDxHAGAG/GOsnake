@@ -4,7 +4,6 @@ package tui
 import (
 	"fmt"
 	"os"
-	"time"
 
 	"charm.land/bubbles/v2/stopwatch"
 	tea "charm.land/bubbletea/v2"
@@ -23,6 +22,7 @@ type Model struct {
 	Stopwatch    stopwatch.Model
 	Page         views.Page
 	Speed        utility.Speed
+	Timer        *utility.Timer
 	ColorTracker *utility.ColorTrack
 }
 
@@ -34,6 +34,7 @@ func newModel(
 	stopwatch stopwatch.Model,
 	page views.Page,
 	speed utility.Speed,
+	timer *utility.Timer,
 	colorTracker *utility.ColorTrack,
 ) Model {
 	return Model{
@@ -44,6 +45,7 @@ func newModel(
 		Stopwatch:    stopwatch,
 		Page:         page,
 		Speed:        speed,
+		Timer:        timer,
 		ColorTracker: colorTracker,
 	}
 }
@@ -62,8 +64,19 @@ func DefaultModel() Model {
 	Tracker := utility.NewColorTracker()
 	Apple := apple.New(Board, Tracker)
 	Speed := utility.NewSpeed()
-	Stopwatch := stopwatch.New(stopwatch.WithInterval(time.Millisecond * Speed))
+	Timer := utility.NewTimer()
+	Stopwatch := stopwatch.New(stopwatch.WithInterval(Speed))
 	Page := views.Landing
 
-	return newModel(Board, Snake, Apple, utility.Default, Stopwatch, Page, Speed, Tracker)
+	return newModel(
+		Board,
+		Snake,
+		Apple,
+		utility.Default,
+		Stopwatch,
+		Page,
+		Speed,
+		Timer,
+		Tracker,
+	)
 }

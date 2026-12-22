@@ -2,8 +2,6 @@
 package tui
 
 import (
-	"time"
-
 	"charm.land/bubbles/v2/stopwatch"
 	tea "charm.land/bubbletea/v2"
 	"github.com/AHMEDxHAGAG/GOsnake/internal/game/board"
@@ -34,6 +32,13 @@ func snakeUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, m.Stopwatch.Toggle()
 		}
 	case stopwatch.TickMsg:
+		if m.Timer.GetCurTimer() > 0 {
+			m.Timer.ReduceCurrTime(m.Speed)
+		}
+		if m.Mode == utility.Timed && m.Timer.GetCurTimer() <= 0 {
+			utility.UpdateMaxScore(m.Apple.MaxScore)
+			m.Page = views.End
+		}
 		curr := board.Position{
 			X: m.Snake.Body[0].X, Y: m.Snake.Body[0].Y,
 		}
@@ -41,13 +46,13 @@ func snakeUpdate(m Model, msg tea.Msg) (tea.Model, tea.Cmd) {
 			utility.UpdateMaxScore(m.Apple.MaxScore)
 			m.Page = views.End
 		}
-		m.Speed = m.Snake.UpdateBody(m.Board, m.Apple, m.Speed, m.Mode, m.ColorTracker)
+		m.Speed = m.Snake.UpdateBody(m.Board, m.Apple, m.Speed, m.Timer, m.Mode, m.ColorTracker)
 	}
 	if !board.CheckPanelSize(m.Board.Height, m.Board.Width, m.Board.OrgHeight, m.Board.OrgWidth) {
 		m.Page = views.Unplayable
 	}
 	var cmd tea.Cmd
 	m.Stopwatch, cmd = m.Stopwatch.Update(msg)
-	m.Stopwatch.Interval = m.Speed * time.Millisecond
+	m.Stopwatch.Interval = m.Speed
 	return m, cmd
 }

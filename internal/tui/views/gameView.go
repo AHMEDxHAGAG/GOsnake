@@ -17,8 +17,9 @@ func GameView(
 	Apple *apple.Apple,
 	Board *board.Board,
 	Mode utility.Mode,
+	Timer *utility.Timer,
 ) string {
-	return titleComponent(Board, Apple, Mode) + snakeBoardComponent(Snake, Apple, Board)
+	return titleComponent(Board, Apple, Mode, Timer) + snakeBoardComponent(Snake, Apple, Board)
 }
 
 func snakeBoardComponent(

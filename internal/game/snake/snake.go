@@ -69,7 +69,7 @@ func (s *Snake) ChangePos(newDir Direction) {
 	s.Direction = newDir
 }
 
-func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple, sp utility.Speed, m utility.Mode, t *utility.ColorTrack) utility.Speed {
+func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple, sp utility.Speed, timer *utility.Timer, m utility.Mode, t *utility.ColorTrack) utility.Speed {
 	newPos := s.Body[0]
 	switch s.Direction {
 	case Up:
@@ -91,6 +91,9 @@ func (s *Snake) UpdateBody(board *board.Board, apple *apple.Apple, sp utility.Sp
 		apple.NextApple(board, s.Body, t)
 		if m == utility.Default {
 			return utility.SpeedUp(sp)
+		} else {
+			timer.LevelTimeUp()
+			return sp
 		}
 	} else {
 		s.Body = s.Body[:len(s.Body)-1]
