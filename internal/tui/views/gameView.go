@@ -29,9 +29,15 @@ func snakeBoardComponent(
 ) string {
 	border := lipgloss.NewStyle().
 		BorderStyle(lipgloss.NormalBorder()).
-		BorderForeground(tone.Charple).
+		BorderForegroundBlend(
+			tone.Cherry,
+			tone.Charple,
+			tone.Guac,
+			tone.Charple,
+			tone.Sriracha,
+		).
 		BorderTop(true).BorderBottom(true).BorderRight(true).BorderLeft(true).
-		Width(int(Board.Width)).Height(int(Board.Height + 1))
+		Width(int(Board.Width)).Height(int(Board.Height - 1))
 	var boardGame strings.Builder
 	for y := 1; y < Board.Height-2; y++ {
 		var line strings.Builder
@@ -46,7 +52,9 @@ func snakeBoardComponent(
 			}
 		}
 		boardGame.WriteString(line.String())
-		boardGame.WriteString("\n")
+		if y != Board.Height-3 {
+			boardGame.WriteString("\n")
+		}
 	}
 	board := lipgloss.NewStyle().SetString(boardGame.String())
 	return border.Render(board.String())
